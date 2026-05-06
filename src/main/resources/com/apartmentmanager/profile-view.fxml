@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.apartmentmanager.controllers.ProfileController"
+            prefHeight="700.0" prefWidth="1200.0">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+            </padding>
+            <Button fx:id="backButton" text="← Назад к каталогу" onAction="#goBack"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="userInfoLabel" text="Личный кабинет" style="-fx-font-size: 20px;"/>
+            <Button fx:id="logoutButton" text="Выйти" onAction="#logout" visible="false" managed="false"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox spacing="15.0">
+                <padding>
+                    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+                </padding>
+
+                <Label fx:id="myRentalsLabel" text="Мои аренды:" style="-fx-font-size: 18px;" visible="false" managed="false"/>
+
+                <VBox fx:id="authBox" spacing="8.0" style="-fx-background-color: #f8f9fa; -fx-padding: 12; -fx-background-radius: 6;">
+                    <Label text="Вход в личный кабинет" style="-fx-font-size: 16px;"/>
+                    <TextField fx:id="emailField" promptText="Email"/>
+                    <PasswordField fx:id="passwordField" promptText="Пароль"/>
+                    <HBox spacing="10.0">
+                        <Button text="Войти" onAction="#login"/>
+                    </HBox>
+                    <Label fx:id="authMessageLabel" style="-fx-text-fill: #666;"/>
+                </VBox>
+
+                <Label fx:id="noReservationsLabel" text=""
+                       style="-fx-font-size: 14px; -fx-text-fill: gray;" visible="false" managed="false"/>
+
+                <VBox fx:id="reservationsContainer" spacing="15.0"/>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
