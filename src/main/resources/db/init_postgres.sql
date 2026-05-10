@@ -10,7 +10,7 @@ DROP TABLE IF EXISTS apartments CASCADE;
 DROP TABLE IF EXISTS owners CASCADE;
 DROP TABLE IF EXISTS users CASCADE;
 
--- 1. Таблица users — пользователи
+-- 1. Таблица users - пользователи
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -19,7 +19,7 @@ CREATE TABLE users (
     password VARCHAR(255) NOT NULL
 );
 
--- 2. Таблица owners — владельцы квартир
+-- 2. Таблица owners - владельцы квартир
 CREATE TABLE owners (
     id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -27,7 +27,7 @@ CREATE TABLE owners (
     email VARCHAR(255) NOT NULL UNIQUE
 );
 
--- 3. Таблица apartments — квартиры
+-- 3. Таблица apartments - квартиры
 CREATE TABLE apartments (
     id SERIAL PRIMARY KEY,
     owner_id INTEGER NOT NULL REFERENCES owners(id) ON DELETE CASCADE,
@@ -40,7 +40,7 @@ CREATE TABLE apartments (
     description TEXT
 );
 
--- 4. Таблица bookings — бронирования
+-- 4. Таблица bookings - бронирования
 CREATE TABLE bookings (
     id SERIAL PRIMARY KEY,
     apartment_id INTEGER NOT NULL REFERENCES apartments(id) ON DELETE CASCADE,
@@ -51,7 +51,7 @@ CREATE TABLE bookings (
     CONSTRAINT check_dates CHECK (end_date > start_date)
 );
 
--- 5. Таблица payments — платежи
+-- 5. Таблица payments - платежи
 CREATE TABLE payments (
     id SERIAL PRIMARY KEY,
     booking_id INTEGER NOT NULL REFERENCES bookings(id) ON DELETE CASCADE,
@@ -60,14 +60,14 @@ CREATE TABLE payments (
     status VARCHAR(50) NOT NULL DEFAULT 'COMPLETED'
 );
 
--- 6. Таблица amenities — удобства в квартирах
+-- 6. Таблица amenities - удобства в квартирах
 CREATE TABLE amenities (
     id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL UNIQUE,
     description TEXT
 );
 
--- 7. Таблица apartment_amenities — связь квартир и удобств (многие-ко-многим)
+-- 7. Таблица apartment_amenities - связь квартир и удобств (многие-ко-многим)
 CREATE TABLE apartment_amenities (
     apartment_id INTEGER NOT NULL REFERENCES apartments(id) ON DELETE CASCADE,
     amenity_id INTEGER NOT NULL REFERENCES amenities(id) ON DELETE CASCADE,

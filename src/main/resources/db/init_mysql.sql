@@ -5,7 +5,7 @@ CREATE DATABASE IF NOT EXISTS apartment_db
 USE apartment_db;
 
 -- Сессия клиента: без этого клиент/консоль часто шлёт файл в latin1, и кириллица
--- превращается в «Ð£ÑŽÑ‚Ð½Ð°Ñ…» прямо при INSERT из init-скрипта
+-- превращается в искаженный текст при INSERT из init-скрипта
 SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- Удаление существующих таблиц для чистой установки схемы
@@ -17,7 +17,7 @@ DROP TABLE IF EXISTS apartments;
 DROP TABLE IF EXISTS owners;
 DROP TABLE IF EXISTS users;
 
--- 1. Таблица users — пользователи
+-- 1. Таблица users - пользователи
 CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -26,7 +26,7 @@ CREATE TABLE users (
     password VARCHAR(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 2. Таблица owners — владельцы квартир
+-- 2. Таблица owners - владельцы квартир
 CREATE TABLE owners (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -34,7 +34,7 @@ CREATE TABLE owners (
     email VARCHAR(255) NOT NULL UNIQUE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 3. Таблица apartments — квартиры
+-- 3. Таблица apartments - квартиры
 CREATE TABLE apartments (
     id INT AUTO_INCREMENT PRIMARY KEY,
     owner_id INT NOT NULL,
@@ -48,7 +48,7 @@ CREATE TABLE apartments (
     FOREIGN KEY (owner_id) REFERENCES owners(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 4. Таблица bookings — бронирования
+-- 4. Таблица bookings - бронирования
 CREATE TABLE bookings (
     id INT AUTO_INCREMENT PRIMARY KEY,
     apartment_id INT NOT NULL,
@@ -61,7 +61,7 @@ CREATE TABLE bookings (
     CONSTRAINT check_dates CHECK (end_date > start_date)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 5. Таблица payments — платежи
+-- 5. Таблица payments - платежи
 CREATE TABLE payments (
     id INT AUTO_INCREMENT PRIMARY KEY,
     booking_id INT NOT NULL,
@@ -71,14 +71,14 @@ CREATE TABLE payments (
     FOREIGN KEY (booking_id) REFERENCES bookings(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 6. Таблица amenities — удобства в квартирах
+-- 6. Таблица amenities - удобства в квартирах
 CREATE TABLE amenities (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL UNIQUE,
     description TEXT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 7. Таблица apartment_amenities — связь квартир и удобств (многие-ко-многим)
+-- 7. Таблица apartment_amenities - связь квартир и удобств (многие-ко-многим)
 CREATE TABLE apartment_amenities (
     apartment_id INT NOT NULL,
     amenity_id INT NOT NULL,
