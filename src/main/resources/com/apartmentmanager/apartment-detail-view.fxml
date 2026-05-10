@@ -50,6 +50,9 @@
                             <Label fx:id="floorLabel" wrapText="true" maxWidth="200.0"/>
                         </HBox>
 
+                        <Label text="Удобства:" style="-fx-font-size: 18px;"/>
+                        <Label fx:id="amenitiesLabel" wrapText="true" maxWidth="350.0"/>
+
                         <Separator/>
 
                         <HBox spacing="10.0">

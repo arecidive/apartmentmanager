@@ -1,5 +1,6 @@
 package com.apartmentmanager.controllers;
 
+import com.apartmentmanager.models.Amenity;
 import com.apartmentmanager.models.Apartment;
 import com.apartmentmanager.models.ApartmentManager;
 import com.apartmentmanager.models.Rental;
@@ -23,6 +24,7 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Locale;
+import java.util.stream.Collectors;
 
 // Контроллер детальной страницы квартиры
 public class ApartmentDetailController {
@@ -37,6 +39,8 @@ public class ApartmentDetailController {
     private Label areaLabel;                        // Метка с площадью квартиры
     @FXML
     private Label floorLabel;                       // Метка с этажом квартиры
+    @FXML
+    private Label amenitiesLabel;                   // Список удобств квартиры
     @FXML
     private Label priceLabel;                       // Метка с ценой за день
     @FXML
@@ -134,6 +138,14 @@ public class ApartmentDetailController {
         roomsLabel.setText(String.valueOf(apartment.getRooms()));
         areaLabel.setText(apartment.getArea() + " м²");
         floorLabel.setText(String.valueOf(apartment.getFloor()));
+
+        List<Amenity> amenities = apartment.getAmenities();
+        if (amenities == null || amenities.isEmpty()) {
+            amenitiesLabel.setText("Не указаны");
+        } else {
+            amenitiesLabel.setText(amenities.stream().map(Amenity::getName).collect(Collectors.joining(", ")));
+        }
+
         priceLabel.setText(numberFormat.format(apartment.getPricePerDay()) + " руб./день");
 
         // Заполняет описание и данные владельца
@@ -144,6 +156,7 @@ public class ApartmentDetailController {
 
         // Устанавливает wrapText для всех меток
         descriptionLabel.setWrapText(true);
+        amenitiesLabel.setWrapText(true);
         ownerNameLabel.setWrapText(true);
         ownerPhoneLabel.setWrapText(true);
         ownerEmailLabel.setWrapText(true);
