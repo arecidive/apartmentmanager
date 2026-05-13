@@ -42,9 +42,8 @@ public class Rental {
             throw new IllegalArgumentException("Дата окончания аренды не может быть null");
         }
 
-        // Валидирует даты
-        validateDate(startDate);
-        validateDate(endDate);
+        // Порядок дат проверяем всегда; ограничения «не раньше сегодня» — только при новом бронировании
+        // (см. validateNewBookingDates), иначе загрузка из БД ломается на прошлых арендах.
         if (endDate.isBefore(startDate) || endDate.isEqual(startDate)) {
             throw new IllegalArgumentException("Дата окончания должна быть позже даты начала");
         }
@@ -136,17 +135,29 @@ public class Rental {
                 apartment.getAddress(), user.getName(), getFormattedPeriod(), getDaysCount(), totalPrice);
     }
 
-    // Валидирует дату
-    private void validateDate(LocalDate date) {
-        if (date != null) {
-            LocalDate today = LocalDate.now();
-            if (date.isBefore(today)) {
-                throw new IllegalArgumentException("Дата не может быть раньше сегодняшнего дня");
-            }
-            LocalDate maxDate = today.plusYears(MAX_YEARS_FROM_TODAY);
-            if (date.isAfter(maxDate)) {
-                throw new IllegalArgumentException("Дата не может быть позже " + maxDate);
-            }
+    /** Проверка дат при создании брони из интерфейса (не при чтении из БД). */
+    public static void validateNewBookingDates(LocalDate startDate, LocalDate endDate) {
+        if (startDate == null) {
+            throw new IllegalArgumentException("Дата начала аренды не может быть null");
+        }
+        if (endDate == null) {
+            throw new IllegalArgumentException("Дата окончания аренды не может быть null");
+        }
+        assertDateWithinAllowedWindow(startDate);
+        assertDateWithinAllowedWindow(endDate);
+        if (endDate.isBefore(startDate) || endDate.isEqual(startDate)) {
+            throw new IllegalArgumentException("Дата окончания должна быть позже даты начала");
+        }
+    }
+
+    private static void assertDateWithinAllowedWindow(LocalDate date) {
+        LocalDate today = LocalDate.now();
+        if (date.isBefore(today)) {
+            throw new IllegalArgumentException("Дата не может быть раньше сегодняшнего дня");
+        }
+        LocalDate maxDate = today.plusYears(MAX_YEARS_FROM_TODAY);
+        if (date.isAfter(maxDate)) {
+            throw new IllegalArgumentException("Дата не может быть позже " + maxDate);
         }
     }
 }

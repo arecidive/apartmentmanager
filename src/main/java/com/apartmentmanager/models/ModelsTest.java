@@ -116,7 +116,7 @@ public class ModelsTest {
         }
 
         try {
-            new Rental(apartment, user, today.plusYears(2), today.plusYears(2).plusDays(1));
+            Rental.validateNewBookingDates(today.plusYears(2), today.plusYears(2).plusDays(1));
             assert false : "Ошибка: должно быть исключение для даты слишком далеко в будущем";
         } catch (IllegalArgumentException e) {
             assert e.getMessage().contains("позже") : "Ошибка: неправильное сообщение об ошибке";

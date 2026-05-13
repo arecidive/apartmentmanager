@@ -149,13 +149,13 @@ public class ApartmentFilter {
 
     // Устанавливает дату начала периода для проверки доступности
     public void setFilterStartDate(LocalDate filterStartDate) {
-        validateDate(filterStartDate);
+        validateFilterDate(filterStartDate);
         this.filterStartDate = filterStartDate;
     }
 
     // Устанавливает дату окончания периода для проверки доступности
     public void setFilterEndDate(LocalDate filterEndDate) {
-        validateDate(filterEndDate);
+        validateFilterDate(filterEndDate);
         if (filterEndDate != null && filterStartDate != null && (filterEndDate.isBefore(filterStartDate) || filterEndDate.isEqual(filterStartDate))) {
             throw new IllegalArgumentException("Дата окончания должна быть позже даты начала");
         }
@@ -252,13 +252,10 @@ public class ApartmentFilter {
         }
     }
 
-    // Валидирует дату
-    private void validateDate(LocalDate date) {
+    // Для фильтра каталога допускаются даты в прошлом; ограничиваем только слишком далёким будущим
+    private void validateFilterDate(LocalDate date) {
         if (date != null) {
             LocalDate today = LocalDate.now();
-            if (date.isBefore(today)) {
-                throw new IllegalArgumentException("Дата не может быть раньше сегодняшнего дня");
-            }
             LocalDate maxDate = today.plusYears(MAX_YEARS_FROM_TODAY);
             if (date.isAfter(maxDate)) {
                 throw new IllegalArgumentException("Дата не может быть позже " + maxDate);

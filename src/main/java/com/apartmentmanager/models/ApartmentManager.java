@@ -117,6 +117,8 @@ public class ApartmentManager {
             throw new IllegalArgumentException("Дата окончания аренды не может быть null");
         }
 
+        Rental.validateNewBookingDates(startDate, endDate);
+
         // Проверяет доступность квартиры на указанный период
         if (!isApartmentAvailable(apartment, startDate, endDate)) {
             throw new IllegalStateException("Квартира занята на указанный период");
